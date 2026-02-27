@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Page</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Poppins;
+    background:linear-gradient(135deg,#ffd6e8,#ffc2d1,#ffe5ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(255,182,193,0.4);
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid pink;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#ff4d88;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+.hint{
+    font-size:14px;
+    color:#ff4d88;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="loginBox">
+    <h2>Enter Password 🔐</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="checkPass()">Unlock</button>
+
+    <div class="hint">
+        "Teri hasi meri duniya ki pehchaan hai,<br>
+        tere chehre ki sabse pyari cheez teri ____ hai."
+    </div>
+</div>
+
+<div class="box hidden" id="formBox">
+    <h2>Basic Info 💖</h2>
+
+    <select id="gender" onchange="updateLabel()">
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <input type="text" id="friendName" placeholder="Enter Name">
+
+    <button onclick="submitData()">Submit</button>
+</div>
+
+<div class="box hidden" id="thankYou">
+    <h2>💗 Thanks a lot for choosing me 💗</h2>
+</div>
+  
+  <!-- Background Music -->
+<audio autoplay loop>
+    <source src="sorry.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+function checkPass(){
+    let pass = document.getElementById("password").value.toLowerCase();
+    if(pass === "muskaan"){
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("formBox").classList.remove("hidden");
+    } else {
+        alert("Wrong Password 💔");
+    }
+}
+
+function updateLabel(){
+    let gender = document.getElementById("gender").value;
+    let input = document.getElementById("friendName");
+
+    if(gender === "male"){
+        input.placeholder = "Enter your closest female friend's name";
+    }
+    else if(gender === "female"){
+        input.placeholder = "Enter your closest male friend's name";
+    }
+}
+
+function submitData(){
+
+    let gender = document.getElementById("gender").value;
+    let name = document.getElementById("friendName").value;
+
+    if(gender === "" || name === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    // Yaha tum Google Form ka fetch laga sakte ho
+
+    document.getElementById("formBox").classList.add("hidden");
+    document.getElementById("thankYou").classList.remove("hidden");
+}
+
+  // autoplay fix
+window.addEventListener("click", function() {
+    const audio = document.querySelector("audio");
+    audio.play();
+}, { once: true });
+
+</script>
+
+</body>
+</html>
